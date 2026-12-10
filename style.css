@@ -1,0 +1,262 @@
+:root {
+  --black: #000000;
+  --surface: #121212;
+  --line: #2b2b2b;
+  --orange: #ff6a00;
+  --orange-soft: #ffa15c;
+  --text: #f3f3f3;
+  --muted: #a9a9a9;
+  --error: #ff7b6b;
+  --ok: #7bdc9b;
+  --radius: 10px;
+  --head-font: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --body-font: "DM Sans", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--body-font);
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+/* ---------- Navbar ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 5vw;
+  background: var(--black);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: var(--head-font);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--orange);
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.site-header nav a { color: var(--text); font-weight: 500; }
+.site-header nav a:hover { color: var(--orange-soft); }
+
+.user-chip { color: var(--orange-soft); font-size: .9rem; }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  color: var(--black);
+  background: var(--orange);
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 20px;
+  cursor: pointer;
+}
+.btn:hover { background: var(--orange-soft); }
+
+/* ---------- Hero ---------- */
+/* To use your own computer science image, replace the background-image below with:
+   background-image: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)), url("images/hero.jpg");
+   background-size: cover; background-position: center; */
+.hero {
+  min-height: 85vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 80px 6vw;
+  background-color: var(--black);
+  background-image:
+    radial-gradient(ellipse at 50% 115%, rgba(255, 106, 0, .38), transparent 60%),
+    linear-gradient(rgba(255, 106, 0, .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 106, 0, .09) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+}
+
+.hero h1 {
+  font-family: var(--head-font);
+  font-weight: 800;
+  font-size: clamp(2.3rem, 7vw, 5.2rem);
+  line-height: 1.05;
+  max-width: 14ch;
+  margin: 0 auto 20px;
+}
+
+.college {
+  font-size: clamp(1rem, 2.4vw, 1.5rem);
+  color: var(--orange);
+  font-weight: 500;
+}
+
+.hero-inner { animation: rise .8s ease-out both; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Sections ---------- */
+.section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 72px 5vw;
+}
+
+.section h2 {
+  font-family: var(--head-font);
+  font-size: 2rem;
+  margin-bottom: 24px;
+  color: var(--orange);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+
+.about-box { min-height: 180px; color: var(--muted); max-width: 70ch; }
+
+/* ---------- Features ---------- */
+.feature-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.feature {
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 22px 28px;
+  min-width: 200px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.feature:hover { border-color: var(--orange); background: #1a1a1a; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 5vw;
+  text-align: center;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* ---------- Dialogs ---------- */
+dialog {
+  margin: auto;
+  width: min(440px, 92vw);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+}
+dialog::backdrop { background: rgba(0, 0, 0, .8); }
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.dialog-head h2 { font-family: var(--head-font); font-size: 1.5rem; }
+
+.icon-btn {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.icon-btn:hover { color: var(--orange); }
+
+.tabs, .modes { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+
+.tab, .mode {
+  font: inherit;
+  font-size: .9rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+.tab[aria-pressed="true"], .mode[aria-pressed="true"] {
+  color: var(--black);
+  background: var(--orange);
+  border-color: var(--orange);
+  font-weight: 700;
+}
+
+form { display: grid; gap: 14px; margin-top: 8px; }
+
+label { display: grid; gap: 6px; font-size: .9rem; color: var(--muted); }
+
+input {
+  font: inherit;
+  color: var(--text);
+  background: var(--black);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color-scheme: dark;
+}
+input:focus { border-color: var(--orange); outline: none; }
+
+form .btn { padding: 11px 20px; margin-top: 4px; }
+
+.msg { min-height: 1.4em; margin-top: 12px; font-size: .9rem; color: var(--error); }
+.msg.ok { color: var(--ok); }
+
+.feature-list { list-style: none; display: grid; gap: 12px; }
+.feature-list li {
+  background: var(--black);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.feature-list strong { display: block; color: var(--orange-soft); }
+.feature-list span { color: var(--muted); font-size: .9rem; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .site-header { justify-content: center; }
+  .feature { flex: 1 1 100%; }
+  .panel { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-inner { animation: none; }
+  .feature { transition: none; }
+}

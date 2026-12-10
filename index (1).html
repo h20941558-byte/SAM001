@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Department of Computer Science | Tagore College of Arts and Science</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <a class="brand" href="#home">Computer Science</a>
+    <nav aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <span id="userChip" class="user-chip" hidden></span>
+      <button id="loginBtn" class="btn" type="button">Login</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <h1>Department of Computer Science</h1>
+        <p class="college">Tagore College of Arts and Science</p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="panel about-box">
+        <!-- TODO: Replace this text with your department details -->
+        <p>Department details will be added here.</p>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section">
+      <h2>Features</h2>
+      <div class="feature-grid">
+        <button class="feature" type="button" data-feature="circular">Circular</button>
+        <button class="feature" type="button" data-feature="calendar">Academic Calendar</button>
+        <button class="feature" type="button" data-feature="events">Events</button>
+        <button class="feature" type="button" data-feature="announcement">University Announcement</button>
+        <button class="feature" type="button" data-feature="results">University Results</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Department of Computer Science, Tagore College of Arts and Science</p>
+  </footer>
+
+  <!-- LOGIN / REGISTER DIALOG -->
+  <dialog id="authDialog" aria-labelledby="authTitle">
+    <div class="dialog-head">
+      <h2 id="authTitle">Login</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+
+    <div class="tabs" role="group" aria-label="Choose role">
+      <button type="button" class="tab" data-role="student" aria-pressed="true">Student</button>
+      <button type="button" class="tab" data-role="staff" aria-pressed="false">Staff</button>
+      <button type="button" class="tab" data-role="hod" aria-pressed="false">HOD</button>
+      <button type="button" class="tab" data-role="admin" aria-pressed="false">Admin</button>
+    </div>
+
+    <div class="modes" id="modeSwitch" role="group" aria-label="Login or register">
+      <button type="button" class="mode" data-mode="login" aria-pressed="true">Login</button>
+      <button type="button" class="mode" data-mode="register" aria-pressed="false">Register</button>
+    </div>
+
+    <form id="authForm" novalidate></form>
+    <p id="authMsg" class="msg" role="alert"></p>
+  </dialog>
+
+  <!-- FEATURE DIALOG -->
+  <dialog id="featureDialog" aria-labelledby="featureTitle">
+    <div class="dialog-head">
+      <h2 id="featureTitle">Feature</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <ul id="featureList" class="feature-list"></ul>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
